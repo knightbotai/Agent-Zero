@@ -6,10 +6,15 @@ Stop depending on PAT values pasted into chat for routine pushes to `knightbotai
 
 ## Current state
 
-At the time this file was written:
+At the time this file was first written:
 - remote URL was still HTTPS
 - no SSH keypair existed under `C:\Users\TacIm\.ssh`
 - no Git credential helper was configured
+
+Current working state after migration:
+- repo remote is now SSH
+- active identity file in `C:\Users\TacIm\.ssh\config` is `C:/Users/TacIm/.ssh/github_knightbot_agentzero_user`
+- the `_user` suffix exists because the original assistant-created key file ended up with unusable ownership/ACLs for OpenSSH, so a user-owned copy was created and locked down instead
 
 ## Safer target state
 
@@ -27,9 +32,9 @@ ssh-keygen -t ed25519 -C "TacIm@Agent-Zero" -f C:\Users\TacIm\.ssh\github_knight
 
 ## Public key location
 
-After generation:
-- private key: `C:\Users\TacIm\.ssh\github_knightbot_agentzero`
-- public key: `C:\Users\TacIm\.ssh\github_knightbot_agentzero.pub`
+Current active files:
+- private key in use: `C:\Users\TacIm\.ssh\github_knightbot_agentzero_user`
+- public key registered with GitHub: `C:\Users\TacIm\.ssh\github_knightbot_agentzero.pub`
 
 ## Optional SSH config
 
@@ -39,7 +44,7 @@ Example `C:\Users\TacIm\.ssh\config` entry:
 Host github.com
     HostName github.com
     User git
-    IdentityFile C:/Users/TacIm/.ssh/github_knightbot_agentzero
+    IdentityFile C:/Users/TacIm/.ssh/github_knightbot_agentzero_user
     IdentitiesOnly yes
 ```
 
@@ -54,6 +59,7 @@ git remote set-url origin git@github.com:knightbotai/Agent-Zero.git
 ```powershell
 ssh -T git@github.com
 git remote -v
+git ls-remote origin
 git push
 ```
 

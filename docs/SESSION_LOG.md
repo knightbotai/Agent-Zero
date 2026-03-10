@@ -55,3 +55,18 @@ What changed:
 Why it mattered:
 - future iterations need exact procedures
 - Git auth should not depend on pasting tokens into chat
+
+## 2026-03-10 - SSH remote verified for the Agent-Zero repo
+
+Summary:
+- Switched the `Agent-Zero` repo remote from HTTPS to SSH and verified repo access over SSH.
+
+What changed:
+- `origin` now points to `git@github.com:knightbotai/Agent-Zero.git`
+- GitHub host key was added to `known_hosts`
+- a user-owned private key copy was used because the original assistant-created key file had unusable ownership/ACLs
+- `git ls-remote origin` succeeded over SSH
+
+Why it mattered:
+- future updates to the repo no longer need PAT-based pushes
+- the repo auth path is now durable and safer than pasting credentials into chat
