@@ -32,14 +32,17 @@ As of March 10, 2026:
 Start here:
 - [Current State](docs/CURRENT_STATE.md)
 - [Build Journal](docs/BUILD_JOURNAL.md)
+- [Session Log](docs/SESSION_LOG.md)
 - [Milestones](docs/MILESTONES.md)
 - [Decision Log](docs/DECISION_LOG.md)
 - [Operations Guide](docs/OPERATIONS.md)
 - [Open Issues](docs/OPEN_ISSUES.md)
+- [Runbooks](docs/RUNBOOKS)
 
 ## Repo Conventions
 
 - Record major changes in [Build Journal](docs/BUILD_JOURNAL.md)
+- Append notable working sessions to [Session Log](docs/SESSION_LOG.md)
 - Update [Current State](docs/CURRENT_STATE.md) when the live stack changes
 - Add notable architecture choices to [Decision Log](docs/DECISION_LOG.md)
 - Use [Session Update Template](docs/templates/SESSION_UPDATE_TEMPLATE.md) for future entries

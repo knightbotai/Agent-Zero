@@ -98,10 +98,19 @@ Use this when:
 After any major change:
 1. update `docs/CURRENT_STATE.md`
 2. append the event to `docs/BUILD_JOURNAL.md`
-3. add a milestone if the change materially shifts the operating state
-4. commit with a conventional commit message
+3. append a concise operator-facing note to `docs/SESSION_LOG.md`
+4. add a milestone if the change materially shifts the operating state
+5. commit with a conventional commit message
 
 Recommended commit examples:
 - `docs: record split local model architecture`
 - `docs: capture foca platform classification`
 - `docs: log amass upstream install correction`
+
+## Runbooks
+
+Use the runbooks folder for exact procedures rather than relying on memory:
+- `docs/RUNBOOKS/FOCA_WINDOWS.md`
+- `docs/RUNBOOKS/THEHARVESTER.md`
+- `docs/RUNBOOKS/AMASS.md`
+- `docs/RUNBOOKS/GIT_AUTH_SSH.md`
